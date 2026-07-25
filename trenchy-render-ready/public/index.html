@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>Trenchy — Crypto Intelligence</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Trenchy dashboard">
+        <span class="brand-orbit"><img src="/assets/trenchy-globe.png" alt="Burning globe"></span>
+        <span><strong>Trenchy</strong><small>Market intelligence</small></span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span>Dashboard</button>
+        <button class="nav-item" data-view="scanner"><span>⌕</span>Scanner</button>
+        <button class="nav-item" data-view="copy"><span>⇄</span>Copy Trade</button>
+        <button class="nav-item" data-view="sniper"><span>◎</span>Sniper</button>
+        <button class="nav-item" data-view="analytics"><span>⌁</span>Analytics</button>
+        <button class="nav-item" data-view="wallets"><span>◈</span>Wallets</button>
+        <button class="nav-item" data-view="alerts"><span>♢</span>Alerts</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="system-pill"><i></i><span>Systems operational</span></div>
+        <button id="settingsBtn" class="ghost-btn">⚙ Settings</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input id="globalSearch" autocomplete="off" placeholder="Search token, symbol, or contract">
+          <kbd>Enter</kbd>
+        </div>
+        <div class="top-actions">
+          <span class="live-dot">LIVE</span>
+          <button class="icon-btn" aria-label="Notifications">♢</button>
+          <button class="wallet-btn" id="connectWallet">Connect Wallet</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">THE EDGE STARTS HERE</span>
+            <h1>See everything.<br><em>Trade smarter.</em></h1>
+            <p>Scan markets, watch wallets, catch momentum, and manage opportunities from one high-speed command center.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" data-jump="scanner">Launch Scanner</button>
+              <button class="secondary-btn" data-jump="analytics">View Analytics</button>
+            </div>
+            <div class="trust-row"><span>● Real-time feed</span><span>● Risk scoring</span><span>● Wallet tracking</span></div>
+          </div>
+          <div class="globe-stage" aria-label="Animated burning globe">
+            <div class="fire-halo halo-one"></div>
+            <div class="fire-halo halo-two"></div>
+            <div class="globe-wrap"><img src="/assets/trenchy-globe.png" alt="3D burning Earth"></div>
+            <div class="orbit orbit-a"><b></b></div>
+            <div class="orbit orbit-b"><b></b></div>
+            <div class="globe-caption"><span>GLOBAL SIGNAL MAP</span><strong>2,847</strong><small>tokens monitored</small></div>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <article class="metric"><span>24H Volume</span><strong id="volumeMetric">$2.41B</strong><small class="up">+12.8%</small></article>
+          <article class="metric"><span>Tokens Scanned</span><strong id="scanMetric">18,492</strong><small>Across 12 DEXs</small></article>
+          <article class="metric"><span>Wallets Tracked</span><strong>7,308</strong><small class="up">+184 today</small></article>
+          <article class="metric"><span>Risk Alerts</span><strong>326</strong><small class="warn">41 high priority</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel market-panel">
+            <div class="panel-head"><div><span class="eyebrow">LIVE MARKET</span><h2>Momentum board</h2></div><button class="text-btn" data-jump="scanner">Open scanner →</button></div>
+            <div class="token-table" id="marketTable"></div>
+          </section>
+          <section class="panel activity-panel">
+            <div class="panel-head"><div><span class="eyebrow">WHALE FEED</span><h2>Smart money activity</h2></div><span class="pulse-label">Streaming</span></div>
+            <div id="activityFeed" class="activity-feed"></div>
+          </section>
+          <section class="panel chart-panel">
+            <div class="panel-head"><div><span class="eyebrow">MARKET PULSE</span><h2>Volume velocity</h2></div><select id="chartRange"><option>1H</option><option>6H</option><option>24H</option></select></div>
+            <canvas id="marketChart" width="900" height="260" aria-label="Animated market chart"></canvas>
+          </section>
+          <section class="panel score-panel">
+            <div class="panel-head"><div><span class="eyebrow">TRENCHY SCORE</span><h2>Market conditions</h2></div></div>
+            <div class="score-ring"><div><strong id="marketScore">78</strong><span>Strong</span></div></div>
+            <div class="score-bars"><p><span>Liquidity</span><b style="--w:84%"></b></p><p><span>Momentum</span><b style="--w:76%"></b></p><p><span>Risk</span><b style="--w:42%"></b></p></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-scanner">
+        <div class="page-head"><div><span class="eyebrow">TOKEN DISCOVERY</span><h1>Scanner</h1><p>Search live DexScreener markets or inspect the simulated discovery feed.</p></div><button class="primary-btn" id="refreshScanner">Refresh feed</button></div>
+        <div class="filter-bar">
+          <input id="scannerSearch" placeholder="Search token or paste contract">
+          <select><option>All chains</option><option>Solana</option><option>Ethereum</option><option>Base</option></select>
+          <select><option>Any liquidity</option><option>$25K+</option><option>$100K+</option><option>$1M+</option></select>
+          <select><option>Newest first</option><option>Highest volume</option><option>Best score</option></select>
+          <button class="primary-btn" id="scannerGo">Search</button>
+        </div>
+        <section class="panel"><div class="scanner-status" id="scannerStatus">Live simulated feed ready. Search for real token results.</div><div class="scanner-grid" id="scannerResults"></div></section>
+      </section>
+
+      <section class="view" id="view-copy"><div class="page-head"><div><span class="eyebrow">AUTOMATION UI</span><h1>Copy Trade</h1><p>Configure tracked wallets and risk limits. Execution is disabled in this safe demo build.</p></div></div><div class="feature-grid" id="copyGrid"></div></section>
+      <section class="view" id="view-sniper"><div class="page-head"><div><span class="eyebrow">ENTRY ENGINE</span><h1>Sniper</h1><p>Build a launch-entry preset with strict safeguards. No trades are submitted.</p></div></div><div class="form-layout" id="sniperForm"></div></section>
+      <section class="view" id="view-analytics"><div class="page-head"><div><span class="eyebrow">MARKET RESEARCH</span><h1>Analytics</h1><p>Compare momentum, liquidity, and risk signals across the market.</p></div></div><div class="analytics-grid" id="analyticsGrid"></div></section>
+      <section class="view" id="view-wallets"><div class="page-head"><div><span class="eyebrow">ADDRESS INTELLIGENCE</span><h1>Wallets</h1><p>Save addresses locally in your browser and organize tracking notes.</p></div></div><div class="wallet-layout" id="walletLayout"></div></section>
+      <section class="view" id="view-alerts"><div class="page-head"><div><span class="eyebrow">SIGNAL CENTER</span><h1>Alerts</h1><p>Create browser-local alert rules for market conditions.</p></div></div><div class="alerts-layout" id="alertsLayout"></div></section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" aria-hidden="true"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
